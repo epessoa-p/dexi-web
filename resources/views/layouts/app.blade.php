@@ -22,6 +22,11 @@
 
     // Menú por secciones con color: el mismo en la barra lateral y en el celular.
     $navMenu = \App\Support\Navigation::for($authUser, $currentCompany);
+
+    // Botón de ayuda: abre el manual en el tema de la pantalla actual (si tiene).
+    $activeRoute = collect($navMenu)->pluck('items')->flatten(1)->firstWhere('active', true)['route'] ?? null;
+    $helpAnchor = \App\Support\Manual::anchor($activeRoute);
+    $helpUrl = route('manual.index').($helpAnchor && $activeRoute !== 'manual.index' ? '#'.$helpAnchor : '');
 @endphp
 
 <a href="#main" class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary" style="z-index:2000">Saltar al contenido</a>
@@ -74,6 +79,7 @@
             </div>
 
             <div class="topbar-right">
+                <a href="{{ $helpUrl }}" class="btn-icon" title="Ayuda de esta pantalla" aria-label="Ayuda de esta pantalla"><i class="bi bi-question-circle fs-5"></i></a>
                 @if($authUser->is_super_admin && $currentCompany)
                     <form action="{{ route('exit-company') }}" method="POST" class="m-0">
                         @csrf

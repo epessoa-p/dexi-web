@@ -50,6 +50,7 @@ final class Navigation
         $items = [
             'inicio' => [
                 ['Dashboard', 'bi-speedometer2', 'dashboard', ['dashboard'], true],
+                ['Manual de usuario', 'bi-book', 'manual.index', ['manual.*'], true],
             ],
             'pacientes' => [
                 ['Pacientes', 'bi-people', 'patients.index', ['patients.*'], $tenant && $can('patients.view')],
@@ -125,7 +126,7 @@ final class Navigation
             $links = [];
             foreach ($items[$key] as [$text, $linkIcon, $route, $patterns, $allowed]) {
                 if ($allowed) {
-                    $links[] = ['label' => $text, 'icon' => $linkIcon, 'url' => route($route), 'active' => request()->routeIs(...$patterns)];
+                    $links[] = ['label' => $text, 'icon' => $linkIcon, 'route' => $route, 'url' => route($route), 'active' => request()->routeIs(...$patterns)];
                 }
             }
 

@@ -48,6 +48,8 @@ Route::prefix('v1')->group(function () {
         Route::middleware(['api.tenant', 'api.subscription'])->group(function () {
             // Inicio de la app: cada bloque se filtra por plan y permiso adentro.
             Route::get('/dashboard', DashboardController::class);
+            // Manual de usuario: se filtra por el menú del usuario (permisos + plan).
+            Route::get('/manual', \App\Http\Controllers\Api\V1\ManualController::class);
 
             Route::get('/procedures', [ProcedureController::class, 'index'])->middleware('api.permission:procedures.view');
 

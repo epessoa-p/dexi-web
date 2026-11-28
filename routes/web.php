@@ -73,6 +73,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/suscripcion-vencida', [SubscriptionController::class, 'blocked'])->name('subscription.blocked');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    // Manual de usuario: muestra solo lo que el menú del usuario tiene (permisos + plan).
+    Route::get('/manual', [\App\Http\Controllers\ManualController::class, 'index'])->name('manual.index');
 
     /*
     |----------------------------------------------------------------------
