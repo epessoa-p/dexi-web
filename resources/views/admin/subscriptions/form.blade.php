@@ -41,7 +41,7 @@
                         @if($subscription)
                             <input type="text" class="form-control" value="{{ $subscription->company?->name }}" disabled>
                         @else
-                            <select name="company_id" class="form-select" required>
+                            <select data-search name="company_id" class="form-select" required>
                                 <option value="">Seleccionar clínica</option>
                                 @foreach($companies as $company)
                                     <option value="{{ $company->id }}" @selected((string) old('company_id', $selectedCompanyId ?? null) === (string) $company->id)>{{ $company->name }}</option>

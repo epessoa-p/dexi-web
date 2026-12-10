@@ -9,7 +9,7 @@
 <div class="d-flex flex-column gap-3 js-rule-form">
     <div>
         <label class="form-label" for="r-{{ $uid }}-who">¿A quién?</label>
-        <select id="r-{{ $uid }}-who" name="personal_id" class="form-select">
+        <select data-search id="r-{{ $uid }}-who" name="personal_id" class="form-select">
             <option value="">Todo el equipo</option>
             @foreach($professionals as $pro)
                 <option value="{{ $pro->id }}" @selected($r?->personal_id === $pro->id)>{{ $pro->full_name }}</option>
@@ -27,7 +27,7 @@
     </div>
     <div class="js-when" data-when="procedimiento" @if($applies !== 'procedimiento') hidden @endif>
         <label class="form-label" for="r-{{ $uid }}-proc">Procedimiento</label>
-        <select id="r-{{ $uid }}-proc" name="procedure_id" class="form-select">
+        <select data-search id="r-{{ $uid }}-proc" name="procedure_id" class="form-select">
             <option value="">Elige…</option>
             @foreach($procedures as $proc)
                 <option value="{{ $proc->id }}" @selected($r?->procedure_id === $proc->id)>{{ $proc->name }}@if($proc->code) ({{ $proc->code }})@endif</option>
@@ -36,7 +36,7 @@
     </div>
     <div class="js-when" data-when="especialidad" @if($applies !== 'especialidad') hidden @endif>
         <label class="form-label" for="r-{{ $uid }}-spec">Especialidad</label>
-        <select id="r-{{ $uid }}-spec" name="specialty_id" class="form-select">
+        <select data-search id="r-{{ $uid }}-spec" name="specialty_id" class="form-select">
             <option value="">Elige…</option>
             @foreach($specialties as $spec)
                 <option value="{{ $spec->id }}" @selected($r?->specialty_id === $spec->id)>{{ $spec->name }}</option>

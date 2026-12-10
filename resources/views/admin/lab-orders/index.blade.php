@@ -31,7 +31,7 @@
         <form method="GET" class="ms-auto d-flex gap-2">
             <input type="hidden" name="filter" value="{{ $filter }}">
             @if($labs->count() > 1)
-                <select name="lab" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Laboratorio">
+                <select data-search name="lab" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Laboratorio">
                     <option value="">Todos los laboratorios</option>
                     @foreach($labs as $lab)<option value="{{ $lab->id }}" @selected((string) request('lab') === (string) $lab->id)>{{ $lab->name }}</option>@endforeach
                 </select>

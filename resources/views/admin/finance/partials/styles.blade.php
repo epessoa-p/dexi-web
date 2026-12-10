@@ -25,10 +25,5 @@
     .expense-tabs .nav-link { color: #555; }
     .expense-tabs .nav-link.active { background: #ca8a04; color: #fff; }
 </style>
-<script>
-    // Un modal cuyo envío falló se vuelve a abrir con los errores.
-    document.addEventListener('DOMContentLoaded', () => {
-        document.querySelectorAll('.modal[data-reopen]').forEach((el) => window.bootstrap?.Modal.getOrCreateInstance(el).show());
-    });
-</script>
+{{-- Los modales con data-reopen se vuelven a abrir desde public/js/dexi-select.js. --}}
 @endonce

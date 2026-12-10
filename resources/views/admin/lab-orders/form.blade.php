@@ -80,7 +80,7 @@
             <div class="card-body row g-3">
                 <div class="col-md-6">
                     <label class="form-label" for="supplier_id">Laboratorio <span class="text-danger">*</span></label>
-                    <select id="supplier_id" name="supplier_id" class="form-select {{ $err('supplier_id') }}" required>
+                    <select data-search id="supplier_id" name="supplier_id" class="form-select {{ $err('supplier_id') }}" required>
                         <option value="">Elige…</option>
                         @foreach($sortedLabs as $lab)<option value="{{ $lab->id }}" @selected((string) $val('supplier_id') === (string) $lab->id)>{{ $lab->name }}</option>@endforeach
                     </select>
@@ -88,7 +88,7 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="personal_id">Lo pide</label>
-                    <select id="personal_id" name="personal_id" class="form-select">
+                    <select data-search id="personal_id" name="personal_id" class="form-select">
                         <option value="">—</option>
                         @foreach($professionals as $pro)<option value="{{ $pro->id }}" @selected((string) $val('personal_id', $defaultProfessional) === (string) $pro->id)>{{ $pro->full_name }}</option>@endforeach
                     </select>

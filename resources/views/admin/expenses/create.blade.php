@@ -39,7 +39,7 @@
                     @if($group === 'proveedor')
                         <label class="form-label">Proveedor <span class="text-danger">*</span></label>
                         <div class="input-group">
-                            <select name="supplier_id" class="form-select @error('supplier_id') is-invalid @enderror" required>
+                            <select data-search name="supplier_id" class="form-select @error('supplier_id') is-invalid @enderror" required>
                                 <option value="">Elige…</option>
                                 @foreach($suppliers as $supplier)
                                     <option value="{{ $supplier->id }}" @selected((string) $value('supplier_id') === (string) $supplier->id)>{{ $supplier->name }}</option>
@@ -53,7 +53,7 @@
                         @if($suppliers->isEmpty())<div class="form-text">Todavía no hay proveedores.</div>@endif
                     @else
                         <label class="form-label">Personal <span class="text-danger">*</span></label>
-                        <select name="personal_id" class="form-select @error('personal_id') is-invalid @enderror" required>
+                        <select data-search name="personal_id" class="form-select @error('personal_id') is-invalid @enderror" required>
                             <option value="">Elige…</option>
                             @foreach($people as $person)
                                 <option value="{{ $person->id }}" @selected((string) $value('personal_id') === (string) $person->id)>{{ $person->full_name }}</option>
@@ -67,7 +67,7 @@
                 @if($categories->count() > 1)
                     <div class="col-md-5">
                         <label class="form-label">Concepto</label>
-                        <select name="expense_category_id" class="form-select">
+                        <select data-search name="expense_category_id" class="form-select">
                             @foreach($categories as $category)
                                 <option value="{{ $category->id }}" @selected((string) $value('expense_category_id') === (string) $category->id)>{{ $category->name }}</option>
                             @endforeach
@@ -77,7 +77,7 @@
             @else
                 <div class="col-md-{{ $group === 'basico' ? 12 : 5 }}">
                     <label class="form-label">{{ $group === 'basico' ? 'Servicio' : 'Categoría' }} <span class="text-danger">*</span></label>
-                    <select name="expense_category_id" class="form-select @error('expense_category_id') is-invalid @enderror" required>
+                    <select data-search name="expense_category_id" class="form-select @error('expense_category_id') is-invalid @enderror" required>
                         <option value="">Elige…</option>
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}" @selected((string) $value('expense_category_id') === (string) $category->id)>{{ $group === 'basico' ? $category->service_label : $category->name }}</option>

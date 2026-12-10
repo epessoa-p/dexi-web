@@ -42,7 +42,7 @@
         </nav>
         <form method="GET" class="ms-auto">
             <input type="hidden" name="filter" value="{{ $filter }}">
-            <select name="supplier" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Proveedor">
+            <select data-search name="supplier" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Proveedor">
                 <option value="">Todos los proveedores</option>
                 @foreach($suppliers as $s)<option value="{{ $s->id }}" @selected((string) request('supplier') === (string) $s->id)>{{ $s->name }}</option>@endforeach
             </select>

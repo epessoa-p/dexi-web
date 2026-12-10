@@ -18,6 +18,8 @@ class BranchController extends Controller
         return view('admin.branches.index', [
             'branches' => Branch::with('company')->latest()->paginate(15),
             'limit' => $this->planLimitStatus($companyId, 'branches'),
+            // Alta y edición se hacen en un modal sobre la lista.
+            'companies' => $this->companyOptions(),
         ]);
     }
 
@@ -65,7 +67,7 @@ class BranchController extends Controller
                 'email' => $validated['email'] ?? null,
                 'address' => $validated['address'] ?? null,
                 'manager_name' => $validated['manager_name'] ?? null,
-                'active' => request()->boolean('active', true),
+                'active' => request()->boolean('active'),
             ]);
 
             return redirect()->route('branches.index')->with('success', 'Consultorio creado exitosamente.');

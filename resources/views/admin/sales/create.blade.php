@@ -111,7 +111,7 @@
                     <div class="card-body row g-2 align-items-end">
                         <div class="col-md-7">
                             <label class="form-label small" for="add-procedure">Del tarifario</label>
-                            <select id="add-procedure" class="form-select">
+                            <select data-search id="add-procedure" class="form-select">
                                 <option value="">Elige…</option>
                                 @foreach($grouped as $specialty => $list)
                                     <optgroup label="{{ $specialty }}">
@@ -129,7 +129,7 @@
                         @if($products->isNotEmpty())
                             <div class="col-md-7">
                                 <label class="form-label small" for="add-product">Producto <span class="text-muted fw-normal">(sale del stock)</span></label>
-                                <select id="add-product" class="form-select">
+                                <select data-search id="add-product" class="form-select">
                                     <option value="">Elige…</option>
                                     @foreach($products as $prod)
                                         @php $inStock = $prod->stockIn(); @endphp
@@ -141,7 +141,7 @@
                         @if($professionals->isNotEmpty())
                             <div class="col-12">
                                 <label class="form-label small" for="sale-personal">Atendió <span class="text-muted fw-normal">(lo agregado aquí; lo de consultas y planes ya trae su odontólogo)</span></label>
-                                <select name="personal_id" id="sale-personal" class="form-select form-select-sm">
+                                <select data-search name="personal_id" id="sale-personal" class="form-select form-select-sm">
                                     <option value="">— Nadie / venta de mostrador —</option>
                                     @foreach($professionals as $pro)
                                         <option value="{{ $pro->id }}" @selected((string) old('personal_id', $defaultProfessional) === (string) $pro->id)>{{ $pro->full_name }}</option>

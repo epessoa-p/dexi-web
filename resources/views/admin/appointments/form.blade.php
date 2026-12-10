@@ -73,7 +73,7 @@
             <div class="card-body row g-3">
                 <div class="col-md-6">
                     <label class="form-label" for="personal_id">Profesional <span class="text-danger">*</span></label>
-                    <select id="personal_id" name="personal_id" class="form-select @error('personal_id') is-invalid @enderror" required>
+                    <select data-search id="personal_id" name="personal_id" class="form-select @error('personal_id') is-invalid @enderror" required>
                         @foreach($professionals as $professional)
                             <option value="{{ $professional->id }}" @selected($personalId === (string) $professional->id)>{{ $professional->full_name }}{{ $professional->specialty ? ' · ' . $professional->specialty->name : '' }}</option>
                         @endforeach
@@ -81,7 +81,7 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="procedure_id">Procedimiento</label>
-                    <select id="procedure_id" name="procedure_id" class="form-select">
+                    <select data-search id="procedure_id" name="procedure_id" class="form-select">
                         <option value="" data-duration="">Consulta / sin definir</option>
                         @foreach($grouped as $specialty => $items)
                             <optgroup label="{{ $specialty }}">

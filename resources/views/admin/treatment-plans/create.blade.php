@@ -70,7 +70,7 @@
                 </div>
                 <div class="col-md-8">
                     <label class="form-label" for="personal_id">Profesional responsable</label>
-                    <select id="personal_id" name="personal_id" class="form-select">
+                    <select data-search id="personal_id" name="personal_id" class="form-select">
                         @foreach($professionals as $pro)
                             <option value="{{ $pro->id }}" @selected((string) old('personal_id', $consultation?->personal_id ?? $defaultProfessional) === (string) $pro->id)>{{ $pro->full_name }}</option>
                         @endforeach

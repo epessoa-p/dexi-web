@@ -41,7 +41,7 @@
         <div class="card-body row g-3">
             <div class="col-12">
                 <label class="form-label" for="product_id">Producto <span class="text-danger">*</span></label>
-                <select id="product_id" name="product_id" class="form-select" required>
+                <select data-search id="product_id" name="product_id" class="form-select" required>
                     <option value="">Elige…</option>
                     @foreach($products as $p)<option value="{{ $p->id }}" @selected($productId === (string) $p->id)>{{ $p->label }}</option>@endforeach
                 </select>

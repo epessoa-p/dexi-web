@@ -50,7 +50,7 @@
             @if(!$company && $companies->isNotEmpty())
                 <div class="form-group mb-3">
                     <label for="company_id" class="form-label">Clínica</label>
-                    <select id="company_id" name="company_id" class="form-select @error('company_id') is-invalid @enderror">
+                    <select data-search id="company_id" name="company_id" class="form-select @error('company_id') is-invalid @enderror">
                         <option value="">— Sin clínica —</option>
                         @foreach($companies as $option)
                             <option value="{{ $option->id }}" @selected((string) old('company_id') === (string) $option->id)>{{ $option->name }}</option>

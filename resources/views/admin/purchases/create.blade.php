@@ -37,7 +37,7 @@
                     <div class="card-body row g-3">
                         <div class="col-md-6">
                             <label class="form-label" for="supplier_id">Proveedor <span class="text-danger">*</span></label>
-                            <select id="supplier_id" name="supplier_id" class="form-select" required>
+                            <select data-search id="supplier_id" name="supplier_id" class="form-select" required>
                                 <option value="">Elige…</option>
                                 @foreach($suppliers as $s)<option value="{{ $s->id }}" @selected((string) old('supplier_id', request('supplier')) === (string) $s->id)>{{ $s->name }}</option>@endforeach
                             </select>
@@ -68,7 +68,7 @@
                         </table>
                     </div>
                     <div class="card-body border-top d-flex gap-2 align-items-center flex-wrap">
-                        <select id="add-product" class="form-select" style="max-width: 26rem" aria-label="Agregar producto">
+                        <select data-search id="add-product" class="form-select" style="max-width: 26rem" aria-label="Agregar producto">
                             <option value="">+ Agregar producto…</option>
                             @foreach($catalog as $c)<option value="{{ $c['id'] }}">{{ $c['name'] }}</option>@endforeach
                         </select>

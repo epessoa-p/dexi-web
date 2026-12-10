@@ -58,7 +58,7 @@ use Illuminate\Support\Facades\Route;
 // Invitados
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [LoginController::class, 'login'])->name('login.store')->middleware('throttle:10,1');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.store')->middleware('throttle:30,1');
 });
 
 Route::middleware('auth')->group(function () {
@@ -129,6 +129,12 @@ Route::middleware('auth')->group(function () {
             Route::get('/', [GlobalSettingsController::class, 'edit'])->name('edit');
             Route::put('/', [GlobalSettingsController::class, 'update'])->name('update');
         });
+
+        // Bloqueos del inicio de sesión (cuentas y conexiones) de toda la plataforma.
+        Route::prefix('admin/bloqueos')->name('login-locks.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\LoginLockController::class, 'index'])->name('index');
+            Route::delete('/{lock}', [\App\Http\Controllers\Admin\LoginLockController::class, 'destroy'])->name('destroy');
+        });
     });
 
     /*
@@ -169,6 +175,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/{personal}/edit', [PersonalController::class, 'edit'])->name('edit')->middleware('check-permission:personal.edit');
         Route::put('/{personal}', [PersonalController::class, 'update'])->name('update')->middleware('check-permission:personal.edit');
         Route::delete('/{personal}/access', [PersonalController::class, 'revokeAccess'])->name('revoke-access')->middleware('check-permission:personal.edit');
+        Route::post('/{personal}/desbloquear', [PersonalController::class, 'unlock'])->name('unlock')->middleware('check-permission:personal.edit');
         Route::delete('/{personal}', [PersonalController::class, 'destroy'])->name('destroy')->middleware('check-permission:personal.delete');
     });
 

@@ -49,7 +49,7 @@
         </nav>
         <form method="GET" class="ms-auto d-flex gap-2">
             <input type="hidden" name="filter" value="{{ $filter }}">
-            <select name="category" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Categoría">
+            <select data-search name="category" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Categoría">
                 <option value="">Todas las categorías</option>
                 @foreach($categories as $cat)<option value="{{ $cat->id }}" @selected((string) request('category') === (string) $cat->id)>{{ $cat->name }}</option>@endforeach
             </select>

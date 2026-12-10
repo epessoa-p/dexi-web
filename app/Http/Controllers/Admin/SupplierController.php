@@ -32,7 +32,7 @@ class SupplierController extends Controller
 
     public function store()
     {
-        $supplier = Supplier::create($this->validateSupplier() + ['active' => request()->boolean('active', true)]);
+        $supplier = Supplier::create($this->validateSupplier() + ['active' => request()->boolean('active')]);
 
         // «Nuevo proveedor» desde el alta de un pago vuelve a él con el proveedor elegido.
         if (request('return') === 'expense') {
@@ -63,6 +63,11 @@ class SupplierController extends Controller
     public function update(Supplier $supplier)
     {
         $supplier->update($this->validateSupplier() + ['active' => request()->boolean('active')]);
+
+        // Editado en un modal (lista o ficha): se queda donde estaba.
+        if (request()->filled('_modal')) {
+            return back()->with('success', 'Proveedor actualizado.');
+        }
 
         return redirect()->route('suppliers.show', $supplier)->with('success', 'Proveedor actualizado.');
     }

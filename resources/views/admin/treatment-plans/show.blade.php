@@ -139,7 +139,7 @@
                     <div class="card-body row g-2 align-items-end">
                         <div class="col-md-6">
                             <label class="form-label small" for="add-procedure">Procedimiento</label>
-                            <select name="procedure_id" id="add-procedure" class="form-select" required>
+                            <select data-search name="procedure_id" id="add-procedure" class="form-select" required>
                                 <option value="">Elige…</option>
                                 @foreach($grouped as $specialty => $list)
                                     <optgroup label="{{ $specialty }}">

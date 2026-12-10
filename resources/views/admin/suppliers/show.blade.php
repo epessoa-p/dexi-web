@@ -23,7 +23,7 @@
                 <a href="{{ route('expenses.create', ['group' => 'proveedor', 'supplier_id' => $supplier->id]) }}" class="btn btn-primary"><i class="bi bi-cash"></i> Registrar pago</a>
             @endif
             @if($can('suppliers.edit'))
-                <a href="{{ route('suppliers.edit', $supplier) }}" class="btn btn-outline-primary" title="Editar"><i class="bi bi-pencil"></i> Editar</a>
+                <button type="button" class="btn btn-outline-primary" title="Editar" data-bs-toggle="modal" data-bs-target="#editSupplier"><i class="bi bi-pencil"></i> Editar</button>
             @endif
             @if($can('suppliers.delete'))
                 <form action="{{ route('suppliers.destroy', $supplier) }}" method="POST" class="m-0" onsubmit="return confirm('¿Eliminar el proveedor? Sus pagos se conservan.')">
@@ -80,5 +80,11 @@
         </div>
     </div>
     <div class="mt-3 d-flex justify-content-center">{{ $payments->links() }}</div>
+
+    @if($can('suppliers.edit'))
+        <x-form-modal id="editSupplier" title="Editar proveedor" icon="bi-truck" :action="route('suppliers.update', $supplier)" method="PUT" submit="Guardar cambios" size="modal-lg">
+            @include('admin.suppliers._fields', ['p' => 'supplier', 'fromOld' => old('_modal') === 'editSupplier'])
+        </x-form-modal>
+    @endif
 </div>
 @endsection

@@ -108,7 +108,7 @@
             <span><i class="bi bi-receipt"></i> Liquidaciones pagadas</span>
             <form method="GET" action="{{ route('commissions.index') }}#liquidaciones" class="ms-auto">
                 @foreach($period as $k => $v)<input type="hidden" name="{{ $k }}" value="{{ $v }}">@endforeach
-                <select name="personal_id" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Profesional">
+                <select data-search name="personal_id" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Profesional">
                     <option value="">Todo el equipo</option>
                     @foreach($professionals as $pro)
                         <option value="{{ $pro->id }}" @selected((string) request('personal_id') === (string) $pro->id)>{{ $pro->full_name }}</option>

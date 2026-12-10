@@ -26,7 +26,10 @@
                 <thead><tr><th class="ps-3">Nombre</th><th>Cargo</th><th>Acceso al sistema</th>@if($showCompany)<th>Clínica</th>@endif<th>Estado</th><th class="text-end pe-3"></th></tr></thead>
                 <tbody>
                     @forelse($personals as $personal)
-                        @php $initials = collect(explode(' ', $personal->full_name))->filter()->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode(''); @endphp
+                        @php
+                            $initials = collect(explode(' ', $personal->full_name))->filter()->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
+                            $locked = $personal->user && in_array(\App\Support\LoginGuard::normalize($personal->user->email), $lockedEmails, true);
+                        @endphp
                         <tr>
                             <td class="ps-3 stack-full">
                                 <div class="d-flex align-items-center gap-2">
@@ -43,6 +46,9 @@
                             <td data-label="Acceso">
                                 @if($personal->user)
                                     <span class="small"><i class="bi bi-check-circle-fill text-success"></i> {{ $personal->user->email }}</span>
+                                    @if($locked)
+                                        <span class="badge bg-danger ms-1" title="Demasiados intentos fallidos al iniciar sesión"><i class="bi bi-shield-lock"></i> Bloqueado</span>
+                                    @endif
                                 @else
                                     <span class="small text-muted"><i class="bi bi-dash-circle"></i> Sin acceso</span>
                                 @endif
@@ -50,6 +56,12 @@
                             @if($showCompany)<td class="small" data-label="Clínica">{{ $personal->company?->name ?? '—' }}</td>@endif
                             <td data-label="Estado"><span class="badge {{ $personal->active ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary' }}">{{ $personal->active ? 'Activo' : 'Inactivo' }}</span></td>
                             <td class="text-end pe-3 text-nowrap">
+                                @if($locked && $can('personal.edit'))
+                                    <form action="{{ route('personal.unlock', $personal) }}" method="POST" class="d-inline">
+                                        @csrf
+                                        <button class="btn btn-sm btn-outline-warning" title="Desbloquear acceso"><i class="bi bi-unlock"></i> Desbloquear</button>
+                                    </form>
+                                @endif
                                 @if($can('personal.edit'))
                                     <a href="{{ route('personal.edit', $personal) }}" class="btn btn-sm btn-light" title="Editar"><i class="bi bi-pencil"></i></a>
                                 @endif

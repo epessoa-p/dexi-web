@@ -15,7 +15,7 @@
         </div>
         @if($can('branches.create'))
             <div class="page-actions">
-                <a href="{{ route('branches.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nuevo consultorio</a>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newBranch"><i class="bi bi-plus-lg"></i> Nuevo consultorio</button>
             </div>
         @endif
     </div>
@@ -37,7 +37,7 @@
                             <td class="text-end pe-3 text-nowrap">
                                 <a href="{{ route('branches.show', $branch) }}" class="btn btn-sm btn-light" title="Ver"><i class="bi bi-eye"></i></a>
                                 @if($can('branches.edit'))
-                                    <a href="{{ route('branches.edit', $branch) }}" class="btn btn-sm btn-light" title="Editar"><i class="bi bi-pencil"></i></a>
+                                    <button type="button" class="btn btn-sm btn-light" title="Editar" data-bs-toggle="modal" data-bs-target="#editBranch{{ $branch->id }}"><i class="bi bi-pencil"></i></button>
                                 @endif
                                 @if($can('branches.delete'))
                                     <form action="{{ route('branches.destroy', $branch) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Eliminar el consultorio {{ e($branch->name) }}?')">
@@ -53,7 +53,7 @@
                                 <div class="empty-icon"><i class="bi bi-diagram-2"></i></div>
                                 <h5 class="mb-1">Sin consultorios</h5>
                                 <p class="small mb-3">Registra la sede donde atiendes.</p>
-                                @if($can('branches.create'))<a href="{{ route('branches.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nuevo consultorio</a>@endif
+                                @if($can('branches.create'))<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newBranch"><i class="bi bi-plus-lg"></i> Nuevo consultorio</button>@endif
                             </div>
                         </td></tr>
                     @endforelse
@@ -62,5 +62,19 @@
         </div>
     </div>
     <div class="mt-3 d-flex justify-content-center">{{ $branches->links() }}</div>
+
+    {{-- Alta y edición en modales (antes eran páginas aparte). --}}
+    @if($can('branches.create'))
+        <x-form-modal id="newBranch" title="Nuevo consultorio" icon="bi-diagram-2" :action="route('branches.store')" submit="Crear consultorio" size="modal-lg">
+            @include('admin.branches._fields', ['branch' => null, 'p' => 'new-branch', 'fromOld' => old('_modal') === 'newBranch'])
+        </x-form-modal>
+    @endif
+    @if($can('branches.edit'))
+        @foreach($branches as $branch)
+            <x-form-modal :id="'editBranch'.$branch->id" title="Editar consultorio" icon="bi-diagram-2" :action="route('branches.update', $branch)" method="PUT" submit="Guardar cambios" size="modal-lg">
+                @include('admin.branches._fields', ['p' => 'branch-'.$branch->id, 'fromOld' => old('_modal') === 'editBranch'.$branch->id])
+            </x-form-modal>
+        @endforeach
+    @endif
 </div>
 @endsection

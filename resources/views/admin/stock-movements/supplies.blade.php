@@ -46,7 +46,7 @@
                 @csrf
                 <div class="col-md-7">
                     <label class="form-label small" for="product_id">Insumo</label>
-                    <select id="product_id" name="product_id" class="form-select" required>
+                    <select data-search id="product_id" name="product_id" class="form-select" required>
                         <option value="">Elige…</option>
                         @foreach($products as $p)<option value="{{ $p->id }}">{{ $p->presentation ? "{$p->name} — {$p->presentation}" : $p->name }}</option>@endforeach
                     </select>

@@ -5,26 +5,47 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Models\Company;
+use App\Support\LoginGuard;
 use App\Support\Tenancy;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 class LoginController extends Controller
 {
-    public function showLoginForm()
+    public function showLoginForm(Request $request)
     {
-        return view('auth.login');
+        // Bloqueo vigente (de esta conexión o del correo que se intentó): el botón
+        // sale desactivado con la cuenta regresiva.
+        return view('auth.login', ['lock' => LoginGuard::lockFor(old('email'), $request->ip())]);
     }
 
     public function login(LoginRequest $request)
     {
+        $login = trim((string) $request->email);
+
+        // Bloqueado: se rechaza sin revisar la contraseña, ni aunque sea la correcta.
+        if ($lock = LoginGuard::lockFor($login, $request->ip())) {
+            return back()->withInput($request->only('email'))->withErrors(['email' => LoginGuard::message($lock)]);
+        }
+
         try {
-            $login = trim((string) $request->email);
             $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'name';
 
             if (!Auth::attempt([$field => $login, 'password' => $request->password], $request->boolean('remember'))) {
-                return back()->withErrors(['email' => 'Las credenciales no son válidas']);
+                $result = LoginGuard::failed($login, $request->ip());
+                $message = match (true) {
+                    $result['lock'] !== null => LoginGuard::message($result['lock']),
+                    $result['attempts_left'] > 0 && $result['attempts_left'] <= 2 => 'Las credenciales no son válidas. Te '
+                        .($result['attempts_left'] === 1 ? 'queda 1 intento' : "quedan {$result['attempts_left']} intentos")
+                        .' antes de que la cuenta se bloquee por seguridad.',
+                    default => 'Las credenciales no son válidas',
+                };
+
+                return back()->withInput($request->only('email'))->withErrors(['email' => $message]);
             }
+
+            LoginGuard::succeeded($login);
 
             // Nuevo id de sesión tras autenticar (evita fijación de sesión).
             $request->session()->regenerate();

@@ -14,7 +14,7 @@
             <p class="text-muted mb-0">Depósitos dentales, laboratorios, técnicos de equipos y demás proveedores.</p>
         </div>
         @if($can('suppliers.create'))
-            <a href="{{ route('suppliers.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nuevo proveedor</a>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newSupplier"><i class="bi bi-plus-lg"></i> Nuevo proveedor</button>
         @endif
     </div>
 
@@ -51,7 +51,7 @@
                                         <a href="{{ route('expenses.create', ['group' => 'proveedor', 'supplier_id' => $supplier->id]) }}" class="btn btn-sm btn-outline-success" title="Registrar un pago"><i class="bi bi-cash"></i></a>
                                     @endif
                                     @if($can('suppliers.edit'))
-                                        <a href="{{ route('suppliers.edit', $supplier) }}" class="btn btn-sm btn-outline-primary" title="Editar"><i class="bi bi-pencil"></i></a>
+                                        <button type="button" class="btn btn-sm btn-outline-primary" title="Editar" data-bs-toggle="modal" data-bs-target="#editSupplier{{ $supplier->id }}"><i class="bi bi-pencil"></i></button>
                                     @endif
                                 </td>
                             </tr>
@@ -64,5 +64,19 @@
         </div>
     </div>
     <div class="mt-4 d-flex justify-content-center">{{ $suppliers->links() }}</div>
+
+    {{-- Alta y edición en modales (antes eran páginas aparte). --}}
+    @if($can('suppliers.create'))
+        <x-form-modal id="newSupplier" title="Nuevo proveedor" icon="bi-truck" :action="route('suppliers.store')" submit="Crear proveedor" size="modal-lg">
+            @include('admin.suppliers._fields', ['supplier' => null, 'p' => 'new-supplier', 'fromOld' => old('_modal') === 'newSupplier'])
+        </x-form-modal>
+    @endif
+    @if($can('suppliers.edit'))
+        @foreach($suppliers as $supplier)
+            <x-form-modal :id="'editSupplier'.$supplier->id" title="Editar proveedor" icon="bi-truck" :action="route('suppliers.update', $supplier)" method="PUT" submit="Guardar cambios" size="modal-lg">
+                @include('admin.suppliers._fields', ['p' => 'supplier-'.$supplier->id, 'fromOld' => old('_modal') === 'editSupplier'.$supplier->id])
+            </x-form-modal>
+        @endforeach
+    @endif
 </div>
 @endsection

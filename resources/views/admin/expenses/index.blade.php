@@ -107,7 +107,7 @@
             </div>
             <div class="col-md-3">
                 <label class="form-label small text-muted mb-1">{{ $tab === 'basico' ? 'Servicio' : 'Categoría' }}</label>
-                <select name="category_id" class="form-select">
+                <select data-search name="category_id" class="form-select">
                     <option value="">Todas</option>
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}" @selected((string) request('category_id') === (string) $category->id)>{{ $category->name }}</option>

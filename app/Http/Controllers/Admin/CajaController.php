@@ -19,7 +19,8 @@ class CajaController extends Controller
     {
         $cajas = Caja::with('branch')->latest()->get();
 
-        return view('admin.cajas.index', compact('cajas'));
+        // Alta y edición se hacen en un modal sobre la lista.
+        return view('admin.cajas.index', ['cajas' => $cajas, 'branches' => $this->branches()]);
     }
 
     public function create()
@@ -73,7 +74,8 @@ class CajaController extends Controller
             'active'      => 'boolean',
         ]);
 
-        $validated['active'] = $request->boolean('active', true);
+        // La casilla sin marcar no se envía: eso es «inactiva».
+        $validated['active'] = $request->boolean('active');
 
         return $validated;
     }

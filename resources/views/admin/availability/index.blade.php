@@ -168,7 +168,7 @@
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small" for="b-personal">Para</label>
-                            <select id="b-personal" name="personal_id" class="form-select">
+                            <select data-search id="b-personal" name="personal_id" class="form-select">
                                 <option value="">Toda la clínica</option>
                                 @foreach($team->where('attends_patients', true) as $person)
                                     <option value="{{ $person->id }}" @selected($current?->id === $person->id)>{{ $person->full_name }}</option>

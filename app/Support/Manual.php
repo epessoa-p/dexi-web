@@ -19,7 +19,7 @@ namespace App\Support;
 final class Manual
 {
     /** Temas de la sección Plataforma (solo el superadmin). */
-    public const PLATFORM = ['companies.index', 'plans.index', 'subscriptions.index', 'users.index', 'roles.index', 'global-settings.edit'];
+    public const PLATFORM = ['companies.index', 'plans.index', 'subscriptions.index', 'users.index', 'roles.index', 'login-locks.index', 'global-settings.edit'];
 
     /** @var array<string, array{title: string, summary: string, steps: array<int, string|array{0: string, can: string}>, tips?: array<int, string|array{0: string, can: string}>}> */
     public const TOPICS = [
@@ -320,7 +320,10 @@ final class Manual
                 ['Si alguien olvida su contraseña, edita su ficha y ponle una nueva.', 'can' => 'personal.edit'],
                 ['Para quitarle el acceso, desactívala.', 'can' => 'personal.edit'],
             ],
-            'tips' => [['Cada acceso ocupa un lugar del cupo de usuarios del plan.', 'can' => 'personal.create|personal.edit']],
+            'tips' => [
+                ['Cada acceso ocupa un lugar del cupo de usuarios del plan.', 'can' => 'personal.create|personal.edit'],
+                ['Tras 5 intentos fallidos el acceso se bloquea un rato y la persona aparece como «Bloqueado»: tócale «Desbloquear» o ponle una contraseña nueva.', 'can' => 'personal.edit'],
+            ],
         ],
         'commissions.index' => [
             'title' => 'Comisiones y producción',
@@ -506,6 +509,19 @@ final class Manual
             'title' => 'Roles',
             'summary' => 'Los roles base y sus permisos, que usan los cargos de las clínicas.',
             'steps' => ['Revisa o ajusta los permisos de cada rol.'],
+        ],
+        'login-locks.index' => [
+            'title' => 'Bloqueos de acceso',
+            'summary' => 'Las cuentas y conexiones bloqueadas por intentos fallidos de inicio de sesión.',
+            'steps' => [
+                'Revisa «Bloqueados ahora»: si es una cuenta (un correo) o una conexión (una IP), y hasta cuándo.',
+                'Si el bloqueo fue un error de alguien de la clínica, toca «Desbloquear».',
+                'Mira los intentos fallidos de las últimas 24 h para detectar a alguien probando contraseñas.',
+            ],
+            'tips' => [
+                'Tras 5 fallos se bloquea la cuenta y tras 20 desde una misma conexión, la conexión. Cada bloqueo repetido en el día dura el doble.',
+                'Mientras dura el bloqueo no se entra ni con la contraseña correcta.',
+            ],
         ],
         'global-settings.edit' => [
             'title' => 'Configuración global',

@@ -117,6 +117,7 @@ final class Navigation
                 ['Suscripciones', 'bi-credit-card-2-front', 'subscriptions.index', ['subscriptions.*'], $super],
                 ['Usuarios', 'bi-person-gear', 'users.index', ['users.*'], $super],
                 ['Roles', 'bi-shield-lock', 'roles.index', ['roles.*'], $super],
+                ['Bloqueos de acceso', 'bi-shield-lock', 'login-locks.index', ['login-locks.*'], $super],
                 ['Configuración global', 'bi-sliders', 'global-settings.edit', ['global-settings.*'], $super],
             ],
         ];

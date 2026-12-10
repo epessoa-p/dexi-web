@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\User;
+use App\Support\ApiError;
+use App\Support\LoginGuard;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -25,11 +27,27 @@ class AuthController extends Controller
             'device_name' => 'required|string|max:100',
         ], [], ['device_name' => 'dispositivo']);
 
+        $ip = (string) $request->ip();
+
+        // Bloqueado: se rechaza sin revisar la contraseña, ni aunque sea la correcta.
+        if ($lock = LoginGuard::lockFor($data['email'], $ip)) {
+            return $this->locked($lock);
+        }
+
         $user = User::where('email', $data['email'])->first();
 
         if (! $user || ! Hash::check($data['password'], $user->password)) {
-            throw ValidationException::withMessages(['email' => 'El correo o la contraseña no son correctos.']);
+            $result = LoginGuard::failed($data['email'], $ip);
+            if ($result['lock']) {
+                return $this->locked($result['lock']);
+            }
+            $left = $result['attempts_left'];
+
+            throw ValidationException::withMessages(['email' => 'El correo o la contraseña no son correctos.'
+                .($left > 0 && $left <= 2 ? ' Te '.($left === 1 ? 'queda 1 intento' : "quedan {$left} intentos").' antes de que la cuenta se bloquee por seguridad.' : '')]);
         }
+
+        LoginGuard::succeeded($data['email']);
 
         if (! $user->active) {
             throw ValidationException::withMessages(['email' => 'Tu usuario está desactivado. Habla con el administrador de tu clínica.']);
@@ -38,6 +56,15 @@ class AuthController extends Controller
         $token = $user->createToken($data['device_name'])->plainTextToken;
 
         return response()->json(['token' => $token, 'token_type' => 'Bearer'] + $this->profile($user, null));
+    }
+
+    /** 429 con lo que la app necesita para desactivar el botón: cuántos segundos faltan. */
+    private function locked(array $lock): JsonResponse
+    {
+        return ApiError::make(429, 'login_locked', LoginGuard::message($lock), [
+            'retry_after' => $lock['seconds'],
+            'reason' => $lock['reason'],
+        ])->header('Retry-After', (string) $lock['seconds']);
     }
 
     public function logout(Request $request): JsonResponse

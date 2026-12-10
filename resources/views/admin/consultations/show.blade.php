@@ -67,7 +67,7 @@
             @if($canEdit && $professionals->count() > 1)
                 <form method="POST" action="{{ route('consultations.professional', $c) }}" class="d-flex gap-2 m-0">
                     @csrf @method('PUT')
-                    <select name="personal_id" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Profesional">
+                    <select data-search name="personal_id" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Profesional">
                         @foreach($professionals as $pro)
                             <option value="{{ $pro->id }}" @selected($pro->id === $c->personal_id)>{{ $pro->full_name }}</option>
                         @endforeach
@@ -153,7 +153,7 @@
                     <form method="POST" action="{{ route('consultations.diagnoses.store', $c) }}" class="card-body border-top row g-2" id="diagnosis-form">
                         @csrf
                         <div class="col-12">
-                            <select name="code" class="form-select" aria-label="Diagnóstico" id="diagnosis-code" required>
+                            <select data-search name="code" class="form-select" aria-label="Diagnóstico" id="diagnosis-code" required>
                                 <option value="">Agregar diagnóstico…</option>
                                 @foreach(ConsultationDiagnosis::CATALOG as $key => [$label, $cie])
                                     <option value="{{ $key }}">{{ $label }}{{ $cie ? " ({$cie})" : '' }}</option>
@@ -233,7 +233,7 @@
                     <form method="POST" action="{{ route('consultations.procedures.store', $c) }}" class="card-body border-top row g-2" id="procedure-form">
                         @csrf
                         <div class="col-12">
-                            <select name="procedure_id" id="procedure-select" class="form-select" aria-label="Procedimiento" required>
+                            <select data-search name="procedure_id" id="procedure-select" class="form-select" aria-label="Procedimiento" required>
                                 <option value="">Agregar procedimiento…</option>
                                 @foreach($grouped as $specialty => $items)
                                     <optgroup label="{{ $specialty }}">
