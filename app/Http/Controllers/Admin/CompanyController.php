@@ -9,6 +9,7 @@ use App\Models\Plan;
 use App\Models\Role;
 use App\Models\Subscription;
 use App\Models\User;
+use App\Support\Activity;
 use App\Support\PlanLimits;
 use Illuminate\Support\Facades\DB;
 
@@ -19,7 +20,9 @@ class CompanyController extends Controller
 {
     public function index()
     {
-        $companies = Company::with('subscription.plan')->orderBy('name')->paginate(15);
+        $companies = Company::with('subscription.plan')
+            ->addSelect(['last_seen_at' => DB::table('company_user')->selectRaw('max(last_seen_at)')->whereColumn('company_user.company_id', 'companies.id')])
+            ->orderBy('name')->paginate(15);
 
         return view('admin.companies.index', compact('companies'));
     }
@@ -84,12 +87,31 @@ class CompanyController extends Controller
     {
         $company->load('subscription.plan');
 
+        // Las fechas de la clínica se guardan en su hora local: se muestran igual.
+        $timezone = settings()->get('regional.timezone', null, $company->id);
+        if ($timezone && in_array($timezone, timezone_identifiers_list(), true)) {
+            config(['app.timezone' => $timezone]);
+            date_default_timezone_set($timezone);
+        }
+
+        $members = $company->users()->get();
+        $lastSeen = $members->filter(fn ($u) => $u->pivot->last_seen_at)->sortByDesc(fn ($u) => $u->pivot->last_seen_at)->first();
+        $lastLogin = $members->filter(fn ($u) => $u->last_login_at)->sortByDesc(fn ($u) => $u->getRawOriginal('last_login_at'))->first();
+
         return view('admin.companies.show', [
             'company' => $company,
             'subscription' => $company->subscription,
             'usage' => PlanLimits::usage($company),
-            'users' => $company->users()->orderBy('name')->paginate(10),
+            'users' => $company->users()
+                ->orderByRaw('company_user.last_seen_at is null')->orderByDesc('company_user.last_seen_at')->orderBy('name')
+                ->paginate(10),
             'roles' => Role::pluck('name', 'id'),
+            'records' => Activity::records($company),
+            'lastSeen' => $lastSeen,
+            'lastLogin' => $lastLogin,
+            'activeMembers' => $members->filter(fn ($u) => $u->pivot->active && $u->active)->count(),
+            'seenThisWeek' => $members->filter(fn ($u) => $u->pivot->last_seen_at && \Illuminate\Support\Carbon::parse($u->pivot->last_seen_at)->gte(now()->subDays(7)))->count(),
+            'timezone' => config('app.timezone'),
         ]);
     }
 

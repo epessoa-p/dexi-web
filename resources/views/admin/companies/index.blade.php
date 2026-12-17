@@ -17,7 +17,7 @@
     <div class="card">
         <div class="table-responsive">
             <table class="table table-hover align-middle table-stack">
-                <thead><tr><th class="ps-3">Clínica</th><th>NIT / RUC</th><th>Plan</th><th>Suscripción</th><th>Estado</th><th class="text-end pe-3"></th></tr></thead>
+                <thead><tr><th class="ps-3">Clínica</th><th>NIT / RUC</th><th>Plan</th><th>Suscripción</th><th>Último acceso</th><th>Estado</th><th class="text-end pe-3"></th></tr></thead>
                 <tbody>
                     @forelse($companies as $company)
                         @php $subscription = $company->subscription; @endphp
@@ -41,6 +41,14 @@
                                     <span class="badge bg-secondary">Sin suscripción</span>
                                 @endif
                             </td>
+                            <td class="small" data-label="Último acceso">
+                                @if($company->last_seen_at)
+                                    {{ \Illuminate\Support\Carbon::parse($company->last_seen_at)->format('d/m/Y H:i') }}
+                                    <div class="text-muted">hora de la clínica</div>
+                                @else
+                                    <span class="text-muted">Sin registro</span>
+                                @endif
+                            </td>
                             <td data-label="Estado"><span class="badge {{ $company->active ? 'bg-success-subtle text-success-emphasis' : 'bg-danger' }}">{{ $company->active ? 'Activa' : 'Inactiva' }}</span></td>
                             <td class="text-end pe-3 text-nowrap">
                                 @if($company->active)
@@ -57,7 +65,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="6" class="stack-full">
+                        <tr><td colspan="7" class="stack-full">
                             <div class="empty-state">
                                 <div class="empty-icon"><i class="bi bi-hospital"></i></div>
                                 <h5 class="mb-1">Aún no hay clínicas</h5>

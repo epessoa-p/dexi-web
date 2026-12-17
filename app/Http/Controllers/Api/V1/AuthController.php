@@ -53,6 +53,8 @@ class AuthController extends Controller
             throw ValidationException::withMessages(['email' => 'Tu usuario está desactivado. Habla con el administrador de tu clínica.']);
         }
 
+        \App\Support\Activity::login($user, $ip, 'app');
+
         $token = $user->createToken($data['device_name'])->plainTextToken;
 
         return response()->json(['token' => $token, 'token_type' => 'Bearer'] + $this->profile($user, null));

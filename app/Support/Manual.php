@@ -19,7 +19,7 @@ namespace App\Support;
 final class Manual
 {
     /** Temas de la sección Plataforma (solo el superadmin). */
-    public const PLATFORM = ['companies.index', 'plans.index', 'subscriptions.index', 'users.index', 'roles.index', 'login-locks.index', 'global-settings.edit'];
+    public const PLATFORM = ['companies.index', 'plans.index', 'subscriptions.index', 'users.index', 'roles.index', 'login-locks.index', 'system-updates.index', 'data-generator.index', 'global-settings.edit'];
 
     /** @var array<string, array{title: string, summary: string, steps: array<int, string|array{0: string, can: string}>, tips?: array<int, string|array{0: string, can: string}>}> */
     public const TOPICS = [
@@ -36,6 +36,7 @@ final class Manual
             'tips' => [
                 'Lo que aparece en el Inicio depende de tu cargo: cada persona ve lo suyo.',
                 'El botón ☰ de arriba oculta el menú para trabajar con la pantalla completa.',
+                'La campana de arriba avisa lo que requiere atención (stock bajo, citas sin confirmar, cobros vencidos…) y lo nuevo en Dexi. El número rojo baja solo cuando lo resuelves.',
             ],
         ],
 
@@ -521,6 +522,33 @@ final class Manual
             'tips' => [
                 'Tras 5 fallos se bloquea la cuenta y tras 20 desde una misma conexión, la conexión. Cada bloqueo repetido en el día dura el doble.',
                 'Mientras dura el bloqueo no se entra ni con la contraseña correcta.',
+            ],
+        ],
+        'system-updates.index' => [
+            'title' => 'Novedades de Dexi',
+            'summary' => 'Lo que aparece como «Novedades de Dexi» en la campana de todas las clínicas.',
+            'steps' => [
+                'Toca «Nueva novedad», escribe el título y el detalle, y elige un ícono.',
+                'En «Para», déjalo en «Todas las clínicas» o elige un módulo: solo la verán las clínicas cuyo plan lo tiene.',
+                'Deja marcado «Publicar ahora» para que salga en la campana; sin marcar queda como borrador.',
+            ],
+            'tips' => [
+                'Cada persona la ve resaltada como nueva hasta que abre la campana.',
+                'Con cada actualización del sistema también llega un script SQL (database/sql/novedades) que la registra sin duplicarla.',
+            ],
+        ],
+        'data-generator.index' => [
+            'title' => 'Generar datos',
+            'summary' => 'Datos de prueba para una clínica: pacientes, citas, ventas, compras, gastos y trabajos de laboratorio.',
+            'steps' => [
+                'Elige la clínica y el rango de fechas.',
+                'Marca qué generar (o «Marcar todo») y cuántos de cada tipo.',
+                'Toca «Generar datos» y revisa el resumen: cuántos se crearon y los avisos.',
+            ],
+            'tips' => [
+                'Cada registro queda en su fecha, lo registra una persona de la clínica al azar y el profesional que atendió también sale al azar.',
+                'Las ventas abren y cierran la caja de cada día; las compras suben el stock; gastos y compras pagadas salen de la cuenta con más saldo.',
+                'Solo las citas admiten fechas futuras. Los datos generados no se distinguen de los reales: úsalo en clínicas de prueba.',
             ],
         ],
         'global-settings.edit' => [

@@ -11,13 +11,13 @@
              style="--sec: {{ $section['color'] }}" data-nav-section="{{ $section['key'] }}">
             <button class="nav-section-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#{{ $id }}"
                     aria-expanded="{{ $section['active'] ? 'true' : 'false' }}" aria-controls="{{ $id }}">
-                <span class="nav-section-icon"><i class="bi {{ $section['icon'] }}"></i></span>
+                <span class="nav-section-icon" title="{{ $section['label'] }}"><i class="bi {{ $section['icon'] }}"></i></span>
                 <span class="nav-section-label">{{ $section['label'] }}</span>
                 <span class="nav-section-count">{{ count($section['items']) }}</span>
                 <i class="bi bi-chevron-down nav-section-chevron"></i>
             </button>
             <div class="collapse {{ $section['active'] ? 'show' : '' }}" id="{{ $id }}">
-                <ul class="nav flex-column nav-section-items">
+                <ul class="nav flex-column nav-section-items" data-label="{{ $section['label'] }}">
                     @foreach($section['items'] as $item)
                         <li class="nav-item">
                             <a class="nav-link app-link {{ $item['active'] ? 'active' : '' }}" href="{{ $item['url'] }}"

@@ -76,6 +76,13 @@ Route::middleware('auth')->group(function () {
     // Manual de usuario: muestra solo lo que el menú del usuario tiene (permisos + plan).
     Route::get('/manual', [\App\Http\Controllers\ManualController::class, 'index'])->name('manual.index');
 
+    // Campana: pendientes de la clínica activa + novedades de Dexi. Cada quien ve lo suyo.
+    Route::prefix('notificaciones')->name('notifications.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\NotificationController::class, 'index'])->name('index');
+        Route::get('/panel', [\App\Http\Controllers\NotificationController::class, 'panel'])->name('panel');
+        Route::post('/vistas', [\App\Http\Controllers\NotificationController::class, 'seen'])->name('seen');
+    });
+
     /*
     |----------------------------------------------------------------------
     | Administración de la plataforma (solo superadmin)
@@ -134,6 +141,20 @@ Route::middleware('auth')->group(function () {
         Route::prefix('admin/bloqueos')->name('login-locks.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Admin\LoginLockController::class, 'index'])->name('index');
             Route::delete('/{lock}', [\App\Http\Controllers\Admin\LoginLockController::class, 'destroy'])->name('destroy');
+        });
+
+        // Novedades de Dexi: lo que aparece en la campana de las clínicas.
+        Route::prefix('admin/novedades')->name('system-updates.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\SystemUpdateController::class, 'index'])->name('index');
+            Route::post('/', [\App\Http\Controllers\Admin\SystemUpdateController::class, 'store'])->name('store');
+            Route::put('/{update}', [\App\Http\Controllers\Admin\SystemUpdateController::class, 'update'])->name('update');
+            Route::delete('/{update}', [\App\Http\Controllers\Admin\SystemUpdateController::class, 'destroy'])->name('destroy');
+        });
+
+        // Generador de datos de prueba para una clínica.
+        Route::prefix('admin/generar-datos')->name('data-generator.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\DataGeneratorController::class, 'index'])->name('index');
+            Route::post('/', [\App\Http\Controllers\Admin\DataGeneratorController::class, 'store'])->name('store');
         });
     });
 

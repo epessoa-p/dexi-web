@@ -118,6 +118,8 @@ final class Navigation
                 ['Usuarios', 'bi-person-gear', 'users.index', ['users.*'], $super],
                 ['Roles', 'bi-shield-lock', 'roles.index', ['roles.*'], $super],
                 ['Bloqueos de acceso', 'bi-shield-lock', 'login-locks.index', ['login-locks.*'], $super],
+                ['Novedades de Dexi', 'bi-megaphone', 'system-updates.index', ['system-updates.*'], $super],
+                ['Generar datos', 'bi-database-add', 'data-generator.index', ['data-generator.*'], $super],
                 ['Configuración global', 'bi-sliders', 'global-settings.edit', ['global-settings.*'], $super],
             ],
         ];

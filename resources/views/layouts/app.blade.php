@@ -33,8 +33,8 @@
 
 <div class="app-shell d-flex">
     <aside class="app-sidebar" id="appSidebar" aria-label="Navegación">
-        {{-- Antes de pintar: si el usuario lo dejó oculto, que no parpadee al cargar. --}}
-        <script>try { if (localStorage.getItem('dexi.sidebar.hidden') === '1') document.documentElement.classList.add('sidebar-hidden'); } catch (e) {}</script>
+        {{-- Antes de pintar: si el usuario lo dejó contraído (solo íconos), que no parpadee al cargar. --}}
+        <script>try { if ((localStorage.getItem('dexi.sidebar.mini') ?? localStorage.getItem('dexi.sidebar.hidden')) === '1') document.documentElement.classList.add('sidebar-mini'); } catch (e) {}</script>
         <div class="sidebar-brand">
             <a href="{{ route('dashboard') }}" class="text-decoration-none min-w-0"><x-brand-mark variant="sidebar" /></a>
         </div>
@@ -55,7 +55,7 @@
                     <i class="bi bi-list fs-5"></i>
                 </button>
                 {{-- En pantalla grande: esconder o mostrar el menú lateral (se recuerda). --}}
-                <button class="btn-icon d-none d-lg-grid" type="button" id="sidebarToggle" aria-controls="appSidebar" aria-expanded="true" aria-label="Ocultar el menú" title="Ocultar el menú">
+                <button class="btn-icon d-none d-lg-grid" type="button" id="sidebarToggle" aria-controls="appSidebar" aria-expanded="true" aria-label="Contraer el menú" title="Contraer el menú">
                     <i class="bi bi-list fs-5"></i>
                 </button>
 
@@ -79,6 +79,9 @@
             </div>
 
             <div class="topbar-right">
+                @if($currentCompany || $authUser->is_super_admin)
+                    @include('layouts.partials.bell')
+                @endif
                 <a href="{{ $helpUrl }}" class="btn-icon" title="Ayuda de esta pantalla" aria-label="Ayuda de esta pantalla"><i class="bi bi-question-circle fs-5"></i></a>
                 @if($authUser->is_super_admin && $currentCompany)
                     <form action="{{ route('exit-company') }}" method="POST" class="m-0">
@@ -231,20 +234,30 @@
 
         document.querySelector('.app-sidebar .app-link.active')?.scrollIntoView({ block: 'nearest' });
 
-        // Botón hamburguesa en pantalla grande: oculta o muestra el menú lateral y lo recuerda.
+        // Botón hamburguesa en pantalla grande: contrae el menú a sus íconos (o lo expande) y lo recuerda.
         const toggle = document.getElementById('sidebarToggle');
         const sync = () => {
-            const hidden = document.documentElement.classList.contains('sidebar-hidden');
-            const label = hidden ? 'Mostrar el menú' : 'Ocultar el menú';
+            const hidden = document.documentElement.classList.contains('sidebar-mini');
+            const label = hidden ? 'Expandir el menú' : 'Contraer el menú';
             toggle?.setAttribute('aria-expanded', hidden ? 'false' : 'true');
             toggle?.setAttribute('aria-label', label);
             toggle?.setAttribute('title', label);
         };
         toggle?.addEventListener('click', () => {
-            const hidden = document.documentElement.classList.toggle('sidebar-hidden');
-            try { localStorage.setItem('dexi.sidebar.hidden', hidden ? '1' : '0'); } catch (e) {}
+            const hidden = document.documentElement.classList.toggle('sidebar-mini');
+            try { localStorage.setItem('dexi.sidebar.mini', hidden ? '1' : '0'); localStorage.removeItem('dexi.sidebar.hidden'); } catch (e) {}
             sync();
         });
+
+        // Contraído, tocar una sección no la despliega dentro de la columna: su lista ya se abre al lado.
+        document.getElementById('appSidebar')?.addEventListener('click', (event) => {
+            if (!document.documentElement.classList.contains('sidebar-mini')) return;
+            const button = event.target.closest('.nav-section-toggle');
+            if (!button) return;
+            event.preventDefault();
+            event.stopPropagation();
+            button.parentElement.querySelector('.app-link')?.focus();
+        }, true);
         sync();
     })();
 </script>

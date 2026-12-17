@@ -41,6 +41,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'updates_seen_at' => 'datetime',
             'password' => 'hashed',
             'is_super_admin' => 'boolean',
             'active' => 'boolean',
@@ -54,7 +55,7 @@ class User extends Authenticatable
     public function companies(): BelongsToMany
     {
         return $this->belongsToMany(Company::class, 'company_user')
-                    ->withPivot('role_id', 'active');
+                    ->withPivot('role_id', 'active', 'last_seen_at');
     }
 
     /**

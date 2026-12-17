@@ -50,6 +50,9 @@ Route::prefix('v1')->group(function () {
             Route::get('/dashboard', DashboardController::class);
             // Manual de usuario: se filtra por el menú del usuario (permisos + plan).
             Route::get('/manual', \App\Http\Controllers\Api\V1\ManualController::class);
+            // Campana: pendientes (filtrados por plan y permiso) + novedades de Dexi.
+            Route::get('/notifications', [\App\Http\Controllers\Api\V1\NotificationController::class, 'index']);
+            Route::post('/notifications/seen', [\App\Http\Controllers\Api\V1\NotificationController::class, 'seen']);
 
             Route::get('/procedures', [ProcedureController::class, 'index'])->middleware('api.permission:procedures.view');
 

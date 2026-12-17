@@ -39,7 +39,7 @@ class Company extends Model
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'company_user')
-                    ->withPivot('role_id', 'active')
+                    ->withPivot('role_id', 'active', 'last_seen_at')
                     ->withTimestamps();
     }
 

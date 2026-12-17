@@ -51,6 +51,7 @@ class ResolveCompany
         }
 
         $request->attributes->set('tenant_company', $company);
+        \App\Support\Activity::touch($user, $company->id);
 
         return $next($request);
     }

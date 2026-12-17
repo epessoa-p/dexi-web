@@ -62,6 +62,9 @@ class SetTenant
             date_default_timezone_set($timezone);
         }
 
+        // Último acceso de la persona a esta clínica (para la ficha del superadmin).
+        \App\Support\Activity::touch($user, $company?->id);
+
         // Los controladores y las vistas leen de aquí, sin repetir la consulta.
         $request->attributes->set('tenant_company', $company);
         view()->share('tenantCompany', $company);
